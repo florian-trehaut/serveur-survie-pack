@@ -1,0 +1,51 @@
+# Diagnostic temporaire du lag (décembre 2026) : toutes les 10 minutes, mesure le réseau entre des abonnés
+# français et le serveur du jeu, et garde le résultat sur la branche mesures-reseau (dossier mesures/).
+# À retirer une fois le diagnostic rendu.
+name: Sondes réseau
+
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sondes-reseau
+  cancel-in-progress: false
+
+jobs:
+  mesurer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Outil de mesure
+        uses: actions/checkout@v4
+        with:
+          path: outil
+      - name: Branche des mesures
+        run: |
+          set -eu
+          adresse="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$adresse" mesures-reseau >/dev/null; then
+            git clone --quiet --depth 1 --branch mesures-reseau "$adresse" donnees
+          else
+            mkdir donnees
+            git -C donnees init --quiet --initial-branch mesures-reseau
+            git -C donnees remote add origin "$adresse"
+          fi
+      - name: Mesure
+        env:
+          CIBLE_HOTE: ${{ vars.CIBLE_HOTE }}
+          CIBLE_PORT: ${{ vars.CIBLE_PORT }}
+        run: python3 outil/outils/sondes_reseau.py donnees/mesures
+      - name: Enregistrement
+        run: |
+          set -eu
+          cd donnees
+          git config user.name "sondes-reseau"
+          git config user.email "sondes-reseau@users.noreply.github.com"
+          git add mesures
+          git commit --quiet -m "Mesure du $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet origin mesures-reseau
