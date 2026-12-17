@@ -11,6 +11,9 @@ Une mesure : 16 connexions TCP vers le port du jeu depuis deux sondes par opéra
 et deux sondes en Thaïlande. Une ligne JSON par sonde est ajoutée à <dossier>/AAAA-MM-JJ.jsonl (date UTC) :
 heure UTC, pays, ville, opérateur, minimum, moyenne, maximum en millisecondes, pertes en pour cent.
 L'adresse du serveur n'est ni écrite dans le fichier ni affichée.
+Cibles de contrôle (facultatif) : CIBLES_CONTROLE="nom=hôte:port,nom=hôte:port". Les mêmes sondes les mesurent
+juste après le jeu, à chaque passage ; leurs lignes portent le nom dans « cible ». Elles servent à savoir si une
+perte vient du trajet vers la région ou de l'entrée dans le réseau de l'hébergeur.
 Diagnostic temporaire du lag (décembre 2026) : à retirer avec la tâche planifiée une fois le diagnostic rendu.
 """
 import datetime
@@ -70,22 +73,40 @@ def mesurer(hote, port):
     return lignes, None if lignes else f"aucune sonde (état {resultat.get('status')})"
 
 
-def passage(dossier, hote, port):
+def lire_controles(texte):
+    """« nom=hôte:port, nom=hôte:port » rend [(nom, hôte, port)] ; un texte vide rend une liste vide."""
+    controles = []
+    for morceau in filter(None, (m.strip() for m in texte.split(","))):
+        nom, egal, adresse = morceau.partition("=")
+        hote, deux_points, port = adresse.rpartition(":")
+        if not (egal and deux_points and nom and hote and port.isdigit()):
+            raise ValueError("cible de contrôle mal écrite (attendu nom=hôte:port) : " + morceau)
+        controles.append((nom, hote, int(port)))
+    return controles
+
+
+def passage(dossier, hote, port, controles=(), mesurer=mesurer):
+    """Mesure le serveur du jeu puis chaque cible de contrôle ; toutes les lignes portent l'heure du passage.
+
+    Les lignes d'une cible de contrôle portent son nom dans « cible » ; celles du jeu n'ont pas ce champ.
+    """
     maintenant = datetime.datetime.now(datetime.timezone.utc)
-    lignes, erreur = mesurer(hote, port)
     os.makedirs(dossier, exist_ok=True)
     chemin = os.path.join(dossier, maintenant.strftime("%Y-%m-%d") + ".jsonl")
     heure = maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")
-    with open(chemin, "a", encoding="utf-8") as fichier:
-        if erreur:
-            fichier.write(json.dumps({"t": heure, "erreur": erreur}, ensure_ascii=False) + "\n")
+    for cible, hote_mesure, port_mesure in [(None, hote, port), *controles]:
+        lignes, erreur = mesurer(hote_mesure, port_mesure)
+        marque = {"cible": cible} if cible else {}
+        with open(chemin, "a", encoding="utf-8") as fichier:
+            if erreur:
+                fichier.write(json.dumps({"t": heure, **marque, "erreur": erreur}, ensure_ascii=False) + "\n")
+            for ligne in lignes:
+                fichier.write(json.dumps({"t": heure, **marque, **ligne}, ensure_ascii=False) + "\n")
+        print(heure, cible or "jeu", ":", len(lignes), "sondes", "; erreur : " + erreur if erreur else "", flush=True)
         for ligne in lignes:
-            fichier.write(json.dumps({"t": heure, **ligne}, ensure_ascii=False) + "\n")
-    print(heure, ":", len(lignes), "sondes", "; erreur : " + erreur if erreur else "", flush=True)
-    for ligne in lignes:
-        print("  %s %-14s %-28s min %s moy %s max %s ms, pertes %s %%" % (
-            ligne["pays"], (ligne["ville"] or "")[:14], (ligne["reseau"] or "")[:28],
-            ligne["min"], ligne["moy"], ligne["max"], ligne["perte"]), flush=True)
+            print("  %s %-14s %-28s min %s moy %s max %s ms, pertes %s %%" % (
+                ligne.get("pays"), (ligne.get("ville") or "")[:14], (ligne.get("reseau") or "")[:28],
+                ligne.get("min"), ligne.get("moy"), ligne.get("max"), ligne.get("perte")), flush=True)
 
 
 def enregistrer_git(depot, dossier):
@@ -131,7 +152,8 @@ def main():
         options[nom] = arguments.pop(0)
     hote, port = os.environ["CIBLE_HOTE"], int(os.environ["CIBLE_PORT"])
     depot = options["--git"]
-    cadence(lambda: passage(dossier, hote, port),
+    controles = lire_controles(os.environ.get("CIBLES_CONTROLE", ""))
+    cadence(lambda: passage(dossier, hote, port, controles),
             (lambda: enregistrer_git(depot, dossier)) if depot else (lambda: None),
             int(options["--pendant"]), int(options["--intervalle"]))
 

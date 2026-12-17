@@ -48,6 +48,8 @@ jobs:
         env:
           CIBLE_HOTE: ${{ vars.CIBLE_HOTE }}
           CIBLE_PORT: ${{ vars.CIBLE_PORT }}
+          # deux autres hôtes de Singapour, mesurés par les mêmes sondes : la perte vient-elle du trajet ou de l'hébergeur ?
+          CIBLES_CONTROLE: vultr-singapour=sgp-ping.vultr.com:80,aws-singapour=ec2.ap-southeast-1.amazonaws.com:443
         run: python3 outil/outils/sondes_reseau.py donnees/mesures --pendant 19800 --intervalle 600 --git donnees
       # seulement après des mesures menées à leur terme : une exécution en échec ne se relance pas elle-même
       - name: Relais vers l'exécution suivante

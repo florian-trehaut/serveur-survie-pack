@@ -1,6 +1,8 @@
 """Essais de la cadence des sondes : python3 -I -m unittest outils/test_sondes_reseau.py (sans réseau)."""
+import json
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +47,44 @@ class Cadence(unittest.TestCase):
         journal = self.dérouler(durée_passage=20, pendant=1800, intervalle=600, échec_au=2)
         self.assertEqual(len([1 for nom, _ in journal if nom == "passage"]), 3)
         self.assertEqual(len([1 for nom, _ in journal if nom == "enregistrement"]), 3)
+
+
+class Controles(unittest.TestCase):
+    def test_lecture_des_cibles_de_contrôle(self):
+        self.assertEqual(sondes_reseau.lire_controles(""), [])
+        self.assertEqual(sondes_reseau.lire_controles("a=hote.example:80, b=autre.example:443"),
+                         [("a", "hote.example", 80), ("b", "autre.example", 443)])
+        with self.assertRaises(ValueError):
+            sondes_reseau.lire_controles("sans-nom.example:80")
+
+    def passer(self, mesurer):
+        with tempfile.TemporaryDirectory() as dossier:
+            sondes_reseau.passage(dossier, "jeu.example", 9000, [("a", "hote.example", 80), ("b", "autre.example", 443)], mesurer=mesurer)
+            (fichier,) = os.listdir(dossier)
+            with open(os.path.join(dossier, fichier), encoding="utf-8") as f:
+                return [json.loads(ligne) for ligne in f]
+
+    def test_les_contrôles_sont_écrits_avec_leur_nom_et_l_heure_du_passage(self):
+        appels = []
+
+        def mesurer(hote, port):
+            appels.append((hote, port))
+            return [{"pays": "FR", "max": 10.0}, {"pays": "TH", "max": 5.0}], None
+
+        lignes = self.passer(mesurer)
+        self.assertEqual(appels, [("jeu.example", 9000), ("hote.example", 80), ("autre.example", 443)])
+        self.assertEqual([l.get("cible") for l in lignes], [None, None, "a", "a", "b", "b"])
+        self.assertEqual(len({l["t"] for l in lignes}), 1)
+        self.assertNotIn("example", json.dumps(lignes))
+
+    def test_un_contrôle_en_échec_n_empêche_ni_la_mesure_du_jeu_ni_l_autre_contrôle(self):
+        def mesurer(hote, port):
+            if hote == "hote.example":
+                return [], "création refusée : HTTP 429"
+            return [{"pays": "FR", "max": 10.0}], None
+
+        lignes = self.passer(mesurer)
+        self.assertEqual([(l.get("cible"), "erreur" in l) for l in lignes], [(None, False), ("a", True), ("b", False)])
 
 
 if __name__ == "__main__":
