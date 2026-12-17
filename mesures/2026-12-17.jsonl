@@ -348,3 +348,13 @@
 {"t": "2026-12-17T13:12:06Z", "pays": "FR", "ville": "Paris", "reseau": "Bouygues Telecom", "asn": 5410, "min": 154.4, "moy": 350.9, "max": 1226, "perte": 0, "etat": "finished"}
 {"t": "2026-12-17T13:12:06Z", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 31.27, "moy": 32.34, "max": 34.09, "perte": 0, "etat": "finished"}
 {"t": "2026-12-17T13:12:06Z", "pays": "TH", "ville": "Chiang Mai", "reseau": "AIS Fibre", "asn": 133481, "min": 42.33, "moy": 43.81, "max": 45.75, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Paris", "reseau": "Free", "asn": 12322, "min": 155.6, "moy": 159.7, "max": 165.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Montpellier", "reseau": "Free", "asn": 12322, "min": 156.4, "moy": 160, "max": 166.5, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Paris", "reseau": "Orange", "asn": 3215, "min": 162.8, "moy": 166.6, "max": 174.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Lille", "reseau": "Orange", "asn": 3215, "min": 152.9, "moy": 156.3, "max": 161.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Orleans", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 156.4, "moy": 288.3, "max": 1181, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Strasbourg", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 158.2, "moy": 290.8, "max": 1178, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Creteil", "reseau": "Bouygues Telecom", "asn": 5410, "min": 151.6, "moy": 279.7, "max": 1154, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "FR", "ville": "Paris", "reseau": "Bouygues Telecom", "asn": 5410, "min": 153.4, "moy": 352.7, "max": 1220, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 29.33, "moy": 31.04, "max": 32.54, "perte": 0, "etat": "finished"}
+{"t": "2026-12-17T13:22:06Z", "pays": "TH", "ville": "Chiang Rai", "reseau": "Triple T Broadband", "asn": 138524, "min": 49.54, "moy": 51.75, "max": 54.83, "perte": 0, "etat": "finished"}
