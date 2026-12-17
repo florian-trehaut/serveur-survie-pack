@@ -1,15 +1,19 @@
 # Diagnostic temporaire du lag (décembre 2026) : toutes les 10 minutes, mesure le réseau entre des abonnés
 # français et le serveur du jeu, et garde le résultat sur la branche mesures-reseau (dossier mesures/).
-# À retirer une fois le diagnostic rendu.
+# Une exécution mesure pendant 5 h 30 puis lance la suivante elle-même : le planificateur de GitHub n'a
+# déclenché aucun passage pendant les trois premières heures (17/12/2026), il ne sert plus que de filet
+# pour relancer la chaîne si elle s'arrête. Pour tout arrêter : désactiver cette tâche, puis annuler
+# l'exécution en cours. À retirer une fois le diagnostic rendu.
 name: Sondes réseau
 
 on:
   schedule:
-    - cron: "3-59/10 * * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sondes-reseau
@@ -18,7 +22,10 @@ concurrency:
 jobs:
   mesurer:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
+    env:
+      DEPOT: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Outil de mesure
         uses: actions/checkout@v4
@@ -27,7 +34,7 @@ jobs:
       - name: Branche des mesures
         run: |
           set -eu
-          adresse="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          adresse="https://x-access-token:${GH_TOKEN}@github.com/${DEPOT}.git"
           if git ls-remote --exit-code --heads "$adresse" mesures-reseau >/dev/null; then
             git clone --quiet --depth 1 --branch mesures-reseau "$adresse" donnees
           else
@@ -35,17 +42,13 @@ jobs:
             git -C donnees init --quiet --initial-branch mesures-reseau
             git -C donnees remote add origin "$adresse"
           fi
-      - name: Mesure
+          git -C donnees config user.name "sondes-reseau"
+          git -C donnees config user.email "sondes-reseau@users.noreply.github.com"
+      - name: Mesures, une toutes les 10 minutes pendant 5 h 30
         env:
           CIBLE_HOTE: ${{ vars.CIBLE_HOTE }}
           CIBLE_PORT: ${{ vars.CIBLE_PORT }}
-        run: python3 outil/outils/sondes_reseau.py donnees/mesures
-      - name: Enregistrement
-        run: |
-          set -eu
-          cd donnees
-          git config user.name "sondes-reseau"
-          git config user.email "sondes-reseau@users.noreply.github.com"
-          git add mesures
-          git commit --quiet -m "Mesure du $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push --quiet origin mesures-reseau
+        run: python3 outil/outils/sondes_reseau.py donnees/mesures --pendant 19800 --intervalle 600 --git donnees
+      # seulement après des mesures menées à leur terme : une exécution en échec ne se relance pas elle-même
+      - name: Relais vers l'exécution suivante
+        run: gh workflow run sondes-reseau.yml --repo "$DEPOT" --ref main

@@ -1,6 +1,11 @@
 """Mesure le réseau entre des abonnés français et le serveur du jeu, par les sondes publiques de Globalping.
 
 Usage : CIBLE_HOTE=... CIBLE_PORT=... python3 outils/sondes_reseau.py <dossier des mesures>
+            [--pendant <secondes>] [--intervalle <secondes>] [--git <dépôt des mesures>]
+
+Sans option : une mesure. Avec --pendant : une mesure par intervalle (600 s par défaut) jusqu'à l'échéance.
+Avec --git : après chaque mesure, le dossier est enregistré et poussé sur la branche du dépôt donné.
+Essais de la cadence, sans réseau : python3 -I outils/test_sondes_reseau.py
 
 Une mesure : 16 connexions TCP vers le port du jeu depuis deux sondes par opérateur (Free, Orange, SFR, Bouygues)
 et deux sondes en Thaïlande. Une ligne JSON par sonde est ajoutée à <dossier>/AAAA-MM-JJ.jsonl (date UTC) :
@@ -11,6 +16,7 @@ Diagnostic temporaire du lag (décembre 2026) : à retirer avec la tâche planif
 import datetime
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -64,9 +70,7 @@ def mesurer(hote, port):
     return lignes, None if lignes else f"aucune sonde (état {resultat.get('status')})"
 
 
-def main():
-    dossier = sys.argv[1]
-    hote, port = os.environ["CIBLE_HOTE"], int(os.environ["CIBLE_PORT"])
+def passage(dossier, hote, port):
     maintenant = datetime.datetime.now(datetime.timezone.utc)
     lignes, erreur = mesurer(hote, port)
     os.makedirs(dossier, exist_ok=True)
@@ -77,11 +81,59 @@ def main():
             fichier.write(json.dumps({"t": heure, "erreur": erreur}, ensure_ascii=False) + "\n")
         for ligne in lignes:
             fichier.write(json.dumps({"t": heure, **ligne}, ensure_ascii=False) + "\n")
-    print(heure, ":", len(lignes), "sondes", "; erreur : " + erreur if erreur else "")
+    print(heure, ":", len(lignes), "sondes", "; erreur : " + erreur if erreur else "", flush=True)
     for ligne in lignes:
         print("  %s %-14s %-28s min %s moy %s max %s ms, pertes %s %%" % (
             ligne["pays"], (ligne["ville"] or "")[:14], (ligne["reseau"] or "")[:28],
-            ligne["min"], ligne["moy"], ligne["max"], ligne["perte"]))
+            ligne["min"], ligne["moy"], ligne["max"], ligne["perte"]), flush=True)
+
+
+def enregistrer_git(depot, dossier):
+    """Enregistre et pousse le dossier des mesures ; un échec est affiché et repris au passage suivant."""
+    heure = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    for commande in (["add", os.path.relpath(dossier, depot)], ["commit", "--quiet", "-m", "Mesure du " + heure],
+                     ["push", "--quiet", "origin", "HEAD"]):
+        fait = subprocess.run(["git", "-C", depot, *commande], capture_output=True, text=True)
+        if fait.returncode != 0:
+            print("git", commande[0], "en échec :", (fait.stderr or fait.stdout).strip()[:300], flush=True)
+            return
+
+
+def cadence(un_passage, enregistrer, pendant, intervalle, horloge=time.time, dormir=time.sleep):
+    """Un passage puis un enregistrement, répétés à chaque intervalle jusqu'à l'échéance (une seule fois si pendant = 0).
+
+    Un passage en panne est affiché et n'arrête pas la suite ; un passage plus long que l'intervalle n'attend pas.
+    """
+    fin = horloge() + pendant
+    while True:
+        debut = horloge()
+        try:
+            un_passage()
+        except Exception as erreur:  # la mesure suivante doit avoir lieu quoi qu'il arrive à celle-ci
+            print("passage en panne :", repr(erreur)[:300], flush=True)
+        enregistrer()
+        suivant = debut + intervalle
+        if suivant >= fin:
+            return
+        reste = suivant - horloge()
+        if reste > 0:
+            dormir(reste)
+
+
+def main():
+    arguments = sys.argv[1:]
+    dossier = arguments.pop(0)
+    options = {"--pendant": "0", "--intervalle": "600", "--git": ""}
+    while arguments:
+        nom = arguments.pop(0)
+        if nom not in options or not arguments:
+            sys.exit("option inconnue ou sans valeur : " + nom)
+        options[nom] = arguments.pop(0)
+    hote, port = os.environ["CIBLE_HOTE"], int(os.environ["CIBLE_PORT"])
+    depot = options["--git"]
+    cadence(lambda: passage(dossier, hote, port),
+            (lambda: enregistrer_git(depot, dossier)) if depot else (lambda: None),
+            int(options["--pendant"]), int(options["--intervalle"]))
 
 
 if __name__ == "__main__":
