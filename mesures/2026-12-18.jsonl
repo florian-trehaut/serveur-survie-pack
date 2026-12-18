@@ -4408,3 +4408,6 @@
 {"t": "2026-12-18T23:48:00Z", "cible": "aws-singapour", "pays": "FR", "ville": "Creteil", "reseau": "Bouygues Telecom", "asn": 5410, "min": 152, "moy": 156.3, "max": 191.9, "perte": 0, "etat": "finished"}
 {"t": "2026-12-18T23:48:00Z", "cible": "aws-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 43.9, "moy": 45.01, "max": 46.28, "perte": 0, "etat": "finished"}
 {"t": "2026-12-18T23:48:00Z", "cible": "aws-singapour", "pays": "TH", "ville": "Chiang Mai", "reseau": "AIS Fibre", "asn": 133481, "min": 42.78, "moy": 44.79, "max": 48.13, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T23:49:08Z", "erreur": "création refusée : HTTP 403"}
+{"t": "2026-12-18T23:49:08Z", "cible": "vultr-singapour", "erreur": "création refusée : HTTP 403"}
+{"t": "2026-12-18T23:49:08Z", "cible": "aws-singapour", "erreur": "création refusée : HTTP 403"}
