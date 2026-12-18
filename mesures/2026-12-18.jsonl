@@ -748,3 +748,33 @@
 {"t": "2026-12-18T03:55:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Creteil", "reseau": "Bouygues Telecom", "asn": 5410, "min": 165.6, "moy": 239.9, "max": 1168, "perte": 0, "etat": "finished"}
 {"t": "2026-12-18T03:55:17Z", "cible": "aws-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 31.32, "moy": 32.53, "max": 34.21, "perte": 0, "etat": "finished"}
 {"t": "2026-12-18T03:55:17Z", "cible": "aws-singapour", "pays": "TH", "ville": "Chiang Rai", "reseau": "Triple T Broadband", "asn": 138524, "min": 50.33, "moy": 52.66, "max": 54.98, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Paris", "reseau": "Free", "asn": 12322, "min": 157.4, "moy": 158.8, "max": 160.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Montpellier", "reseau": "Free", "asn": 12322, "min": 160.1, "moy": 161.7, "max": 163.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Paris", "reseau": "Orange", "asn": 3215, "min": 163.3, "moy": 165.7, "max": 170.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Lille", "reseau": "Orange", "asn": 3215, "min": 151.8, "moy": 154, "max": 155.7, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Orleans", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 167.2, "moy": 170.7, "max": 188.1, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Mulhouse", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 172.8, "moy": 432.1, "max": 2210, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Creteil", "reseau": "Bouygues Telecom", "asn": 5410, "min": 150.8, "moy": 225.8, "max": 1152, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 150.7, "moy": 154.3, "max": 160.6, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 28.38, "moy": 30.02, "max": 33.38, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "pays": "TH", "ville": "Phra Nakhon Si Ayutthaya", "reseau": "ADVANCED WIRELESS NETWORK COMPANY", "asn": 138524, "min": 29.55, "moy": 31.29, "max": 33.58, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Paris", "reseau": "Free", "asn": 12322, "min": 153, "moy": 164.3, "max": 263.5, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Montpellier", "reseau": "Free", "asn": 12322, "min": 159.7, "moy": 179.3, "max": 272.4, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Paris", "reseau": "Orange", "asn": 3215, "min": 148.9, "moy": 179.7, "max": 245, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Lille", "reseau": "Orange", "asn": 3215, "min": 174, "moy": 207.9, "max": 269.1, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Strasbourg", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 154.2, "moy": 162.6, "max": 183.2, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Orleans", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 153.3, "moy": 174.6, "max": 264.2, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 150, "moy": 156.6, "max": 167.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Paris", "reseau": "Bouygues Telecom", "asn": 5410, "min": 150.7, "moy": 169.9, "max": 253.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 28.94, "moy": 31.25, "max": 33.87, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "vultr-singapour", "pays": "TH", "ville": "Hua Hin", "reseau": "ADVANCED WIRELESS NETWORK COMPANY", "asn": 138524, "min": 36.94, "moy": 41.59, "max": 51.05, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Paris", "reseau": "Free", "asn": 12322, "min": 158.8, "moy": 162.4, "max": 176.9, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Montpellier", "reseau": "Free", "asn": 12322, "min": 161.1, "moy": 226.2, "max": 1183, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Paris", "reseau": "Orange", "asn": 3215, "min": 168.7, "moy": 171.1, "max": 178.5, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Lille", "reseau": "Orange", "asn": 3215, "min": 153, "moy": 153.6, "max": 154.2, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Mulhouse", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 170.3, "moy": 173.2, "max": 185.7, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Lyon", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 189.2, "moy": 190.2, "max": 191.1, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Paris", "reseau": "Bouygues Telecom", "asn": 5410, "min": 164.1, "moy": 166.2, "max": 173.9, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "FR", "ville": "Creteil", "reseau": "Bouygues Telecom", "asn": 5410, "min": 166.6, "moy": 167.9, "max": 169.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 29.97, "moy": 32.1, "max": 35.12, "perte": 0, "etat": "finished"}
+{"t": "2026-12-18T04:05:17Z", "cible": "aws-singapour", "pays": "TH", "ville": "Phra Nakhon Si Ayutthaya", "reseau": "ADVANCED WIRELESS NETWORK COMPANY", "asn": 138524, "min": 48.82, "moy": 52.45, "max": 56.52, "perte": 0, "etat": "finished"}
