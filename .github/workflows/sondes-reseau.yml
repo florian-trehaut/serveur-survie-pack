@@ -50,7 +50,9 @@ jobs:
           CIBLE_PORT: ${{ vars.CIBLE_PORT }}
           # deux autres hôtes de Singapour, mesurés par les mêmes sondes : la perte vient-elle du trajet ou de l'hébergeur ?
           CIBLES_CONTROLE: vultr-singapour=sgp-ping.vultr.com:80,aws-singapour=ec2.ap-southeast-1.amazonaws.com:443
-        run: python3 outil/outils/sondes_reseau.py donnees/mesures --pendant 19800 --intervalle 600 --git donnees
+        # trois passages entièrement refusés de suite (HTTP 403 du 18/12/2026 à 23:49 UTC, propre à un exécuteur :
+        # l'exécution suivante a mesuré normalement) : la cadence s'arrête et le relais repart d'un autre exécuteur
+        run: python3 outil/outils/sondes_reseau.py donnees/mesures --pendant 19800 --intervalle 600 --git donnees --refus-de-suite 3
       # seulement après des mesures menées à leur terme : une exécution en échec ne se relance pas elle-même
       - name: Relais vers l'exécution suivante
         run: gh workflow run sondes-reseau.yml --repo "$DEPOT" --ref main

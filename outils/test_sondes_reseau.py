@@ -51,6 +51,44 @@ class Cadence(unittest.TestCase):
         self.assertEqual(len([1 for nom, _ in journal if nom == "enregistrement"]), 3)
 
 
+class Abandon(unittest.TestCase):
+    """Un exécuteur dont le service refuse tout rend la main : l'exécution suivante part d'une autre adresse."""
+
+    def dérouler(self, refusés, refus_de_suite):
+        temps, passages = [1000.0], []
+
+        def passage():
+            passages.append(temps[0])
+            temps[0] += 20
+            return refusés[len(passages) - 1]
+
+        def dormir(secondes):
+            temps[0] += secondes
+
+        sondes_reseau.cadence(passage, lambda: None, 6000, 600, horloge=lambda: temps[0], dormir=dormir,
+                              refus_de_suite=refus_de_suite)
+        return len(passages)
+
+    def test_trois_passages_entièrement_refusés_de_suite_arrêtent_la_cadence(self):
+        self.assertEqual(self.dérouler([False, True, True, True, False, False, False, False, False, False], 3), 4)
+
+    def test_un_passage_mesuré_remet_le_compte_à_zéro(self):
+        self.assertEqual(self.dérouler([True, True, False, True, True, False, True, True, False, False], 3), 10)
+
+    def test_sans_seuil_la_cadence_va_à_l_échéance(self):
+        self.assertEqual(self.dérouler([True] * 10, 0), 10)
+
+    def test_un_passage_est_dit_refusé_quand_aucune_cible_n_a_pu_être_créée(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            refus = lambda hote, port: ([], "création refusée : HTTP 403")
+            mixte = lambda hote, port: ([], "création refusée : HTTP 403") if port == 80 else ([{"pays": "FR"}], None)
+            panne = lambda hote, port: ([], "service injoignable : TimeoutError")
+            cibles = [("a", "hote.example", 80)]
+            self.assertTrue(sondes_reseau.passage(dossier, "jeu.example", 9000, cibles, mesurer=refus))
+            self.assertFalse(sondes_reseau.passage(dossier, "jeu.example", 9000, cibles, mesurer=mixte))
+            self.assertFalse(sondes_reseau.passage(dossier, "jeu.example", 9000, cibles, mesurer=panne))
+
+
 class Controles(unittest.TestCase):
     def test_lecture_des_cibles_de_contrôle(self):
         self.assertEqual(sondes_reseau.lire_controles(""), [])
