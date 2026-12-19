@@ -16,3 +16,6 @@
 {"t": "2026-12-19T00:59:08Z", "erreur": "création refusée : HTTP 403"}
 {"t": "2026-12-19T00:59:08Z", "cible": "vultr-singapour", "erreur": "création refusée : HTTP 403"}
 {"t": "2026-12-19T00:59:08Z", "cible": "aws-singapour", "erreur": "création refusée : HTTP 403"}
+{"t": "2026-12-19T01:09:08Z", "erreur": "création refusée : HTTP 403"}
+{"t": "2026-12-19T01:09:08Z", "cible": "vultr-singapour", "erreur": "création refusée : HTTP 403"}
+{"t": "2026-12-19T01:09:08Z", "cible": "aws-singapour", "erreur": "création refusée : HTTP 403"}
