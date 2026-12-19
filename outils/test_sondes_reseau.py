@@ -1,9 +1,11 @@
 """Essais de la cadence des sondes : python3 -I -m unittest outils/test_sondes_reseau.py (sans réseau)."""
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sondes_reseau
@@ -85,6 +87,27 @@ class Controles(unittest.TestCase):
 
         lignes = self.passer(mesurer)
         self.assertEqual([(l.get("cible"), "erreur" in l) for l in lignes], [(None, False), ("a", True), ("b", False)])
+
+
+class Refus(unittest.TestCase):
+    def test_un_refus_garde_le_motif_donné_par_le_service_sans_l_adresse_du_serveur(self):
+        corps = json.dumps({"error": {"type": "access_forbidden", "message": "Refusé pour jeu.example depuis ce réseau."}}).encode()
+
+        def appel(methode, adresse, corps_envoyé=None):
+            raise urllib.error.HTTPError(adresse, 403, "Forbidden", {}, io.BytesIO(corps))
+
+        lignes, erreur = sondes_reseau.mesurer("jeu.example", 9000, appel=appel)
+        self.assertEqual(lignes, [])
+        self.assertTrue(erreur.startswith("création refusée : HTTP 403"), erreur)
+        self.assertIn("access_forbidden", erreur)
+        self.assertIn("depuis ce réseau", erreur)
+        self.assertNotIn("jeu.example", erreur)
+
+    def test_un_refus_sans_corps_lisible_garde_le_code(self):
+        def appel(methode, adresse, corps_envoyé=None):
+            raise urllib.error.HTTPError(adresse, 403, "Forbidden", {}, io.BytesIO(b"<html>"))
+
+        self.assertEqual(sondes_reseau.mesurer("jeu.example", 9000, appel=appel), ([], "création refusée : HTTP 403 : <html>"))
 
 
 if __name__ == "__main__":

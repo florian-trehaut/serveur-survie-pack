@@ -43,14 +43,29 @@ def appel(methode, adresse, corps=None):
         return json.loads(reponse.read())
 
 
-def mesurer(hote, port):
+def motif_du_refus(erreur, hote):
+    """Motif donné par le service dans le corps d'un refus (type et message), sans l'adresse du serveur."""
+    try:
+        texte = erreur.read().decode("utf-8", "replace")
+    except Exception:
+        return ""
+    try:
+        detail = json.loads(texte)["error"]
+        texte = "%s : %s" % (detail.get("type"), detail.get("message"))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return " ".join(texte.replace(hote, "<cible>").split())[:300]
+
+
+def mesurer(hote, port, appel=appel):
     """Rend (lignes, erreur) : une ligne par sonde, ou une erreur en clair sans l'adresse du serveur."""
     try:
         mesure = appel("POST", API, {
             "type": "ping", "target": hote, "locations": LIEUX,
             "measurementOptions": {"protocol": "TCP", "port": port, "packets": 16}})
     except urllib.error.HTTPError as erreur:
-        return [], f"création refusée : HTTP {erreur.code}"
+        motif = motif_du_refus(erreur, hote)
+        return [], f"création refusée : HTTP {erreur.code}" + (" : " + motif if motif else "")
     except (urllib.error.URLError, TimeoutError) as erreur:
         return [], f"service injoignable : {type(erreur).__name__}"
     resultat = {}
