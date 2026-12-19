@@ -1435,3 +1435,30 @@
 {"t": "2026-12-19T10:00:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 152.5, "moy": 153.9, "max": 161.2, "perte": 0, "etat": "finished"}
 {"t": "2026-12-19T10:00:48Z", "cible": "aws-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 29.82, "moy": 32.34, "max": 34.63, "perte": 0, "etat": "finished"}
 {"t": "2026-12-19T10:00:48Z", "cible": "aws-singapour", "pays": "TH", "ville": "Phra Nakhon Si Ayutthaya", "reseau": "ADVANCED WIRELESS NETWORK COMPANY", "asn": 138524, "min": 30.37, "moy": 33.32, "max": 36.53, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "FR", "ville": "Paris", "reseau": "Free", "asn": 12322, "min": 149.6, "moy": 151, "max": 158.3, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "FR", "ville": "Montpellier", "reseau": "Free", "asn": 12322, "min": 152.6, "moy": 154.1, "max": 156, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "FR", "ville": "Paris", "reseau": "Orange", "asn": 3215, "min": 149.4, "moy": 150.5, "max": 157.6, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "FR", "ville": "Lille", "reseau": "Orange", "asn": 3215, "min": 153.8, "moy": 158.2, "max": 177.3, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "FR", "ville": "Mulhouse", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 159.1, "moy": 161.5, "max": 164.1, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "FR", "ville": "Strasbourg", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 156.2, "moy": 158.8, "max": 165.5, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 150.6, "moy": 152.9, "max": 159.4, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 41.58, "moy": 45.17, "max": 47.8, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "pays": "TH", "ville": "Phra Nakhon Si Ayutthaya", "reseau": "ADVANCED WIRELESS NETWORK COMPANY", "asn": 138524, "min": 40.34, "moy": 45.87, "max": 51.36, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Paris", "reseau": "Free", "asn": 12322, "min": null, "moy": null, "max": null, "perte": 100, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Toulouse", "reseau": "Free", "asn": 12322, "min": 162.3, "moy": 167.1, "max": 173.6, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Paris", "reseau": "Orange", "asn": 3215, "min": 150.7, "moy": 218.8, "max": 300.3, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Bordeaux", "reseau": "Orange", "asn": 3215, "min": 160.3, "moy": 210.6, "max": 306, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Lyon", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 147.9, "moy": 158.2, "max": 171.5, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Orleans", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 151.4, "moy": 161.8, "max": 174.7, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 148.9, "moy": 153.5, "max": 161.2, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 29.77, "moy": 32.2, "max": 35.63, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "vultr-singapour", "pays": "TH", "ville": "Chon Buri", "reseau": "AIS Fibre", "asn": 133481, "min": 28.91, "moy": 30.76, "max": 32.62, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Paris", "reseau": "Free", "asn": 12322, "min": 151.3, "moy": 152.3, "max": 154, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Montpellier", "reseau": "Free", "asn": 12322, "min": 154.3, "moy": 155.5, "max": 157.5, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Paris", "reseau": "Orange", "asn": 3215, "min": 150.2, "moy": 279.6, "max": 1302, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Besancon", "reseau": "Orange", "asn": 3215, "min": 166.3, "moy": 232, "max": 312.9, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Orleans", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 155.5, "moy": 157.9, "max": 160.3, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Lyon", "reseau": "Societe Francaise Du Radiotelephone - SFR", "asn": 15557, "min": 159.7, "moy": 160.2, "max": 160.6, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 151.5, "moy": 153.9, "max": 161.1, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 29.21, "moy": 31.8, "max": 34.31, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T10:10:48Z", "cible": "aws-singapour", "pays": "TH", "ville": "Phra Nakhon Si Ayutthaya", "reseau": "ADVANCED WIRELESS NETWORK COMPANY", "asn": 138524, "min": 42.13, "moy": 47.42, "max": 53.73, "perte": 0, "etat": "finished"}
