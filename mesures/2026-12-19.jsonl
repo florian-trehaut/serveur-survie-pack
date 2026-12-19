@@ -967,3 +967,6 @@
 {"t": "2026-12-19T06:59:19Z", "cible": "aws-singapour", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 152.2, "moy": 153.8, "max": 162.2, "perte": 0, "etat": "finished"}
 {"t": "2026-12-19T06:59:19Z", "cible": "aws-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 43.79, "moy": 45.3, "max": 46.69, "perte": 0, "etat": "finished"}
 {"t": "2026-12-19T06:59:19Z", "cible": "aws-singapour", "pays": "TH", "ville": "Nakhon Ratchasima", "reseau": "AIS Fibre", "asn": 133481, "min": 37.28, "moy": 39.5, "max": 40.89, "perte": 0, "etat": "finished"}
+{"t": "2026-12-19T07:00:33Z", "erreur": "création refusée : HTTP 403 : access_forbidden : Access from 3.42.157.18 has been forbidden for security reasons."}
+{"t": "2026-12-19T07:00:33Z", "cible": "vultr-singapour", "erreur": "création refusée : HTTP 403 : access_forbidden : Access from 3.42.157.18 has been forbidden for security reasons."}
+{"t": "2026-12-19T07:00:33Z", "cible": "aws-singapour", "erreur": "création refusée : HTTP 403 : access_forbidden : Access from 3.42.157.18 has been forbidden for security reasons."}
