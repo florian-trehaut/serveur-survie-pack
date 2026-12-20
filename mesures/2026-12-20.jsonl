@@ -3985,3 +3985,6 @@
 {"t": "2026-12-20T21:36:59Z", "cible": "aws-singapour", "pays": "FR", "ville": "Cergy-Pontoise", "reseau": "Bouygues Telecom", "asn": 5410, "min": 153.3, "moy": 154.5, "max": 161.2, "perte": 0, "etat": "finished"}
 {"t": "2026-12-20T21:36:59Z", "cible": "aws-singapour", "pays": "TH", "ville": "Bangkok", "reseau": "AIS Fibre", "asn": 133481, "min": 28.6, "moy": 31.51, "max": 34.27, "perte": 0, "etat": "finished"}
 {"t": "2026-12-20T21:36:59Z", "cible": "aws-singapour", "pays": "TH", "ville": "Nakhon Sawan", "reseau": "Triple T Broadband", "asn": 138524, "min": 38.19, "moy": 40.36, "max": 43.23, "perte": 0, "etat": "finished"}
+{"t": "2026-12-20T21:46:59Z", "erreur": "création refusée : HTTP 429 : rate_limit_exceeded : This measurement exceeds the remaining hourly rate limit for your IP address."}
+{"t": "2026-12-20T21:46:59Z", "cible": "vultr-singapour", "erreur": "création refusée : HTTP 429 : rate_limit_exceeded : This measurement exceeds the remaining hourly rate limit for your IP address."}
+{"t": "2026-12-20T21:46:59Z", "cible": "aws-singapour", "erreur": "création refusée : HTTP 429 : rate_limit_exceeded : This measurement exceeds the remaining hourly rate limit for your IP address."}
